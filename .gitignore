@@ -1,0 +1,8 @@
+# Social/preferences (different per machine)
+social.cfg
+
+# System
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
