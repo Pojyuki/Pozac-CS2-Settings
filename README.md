@@ -21,16 +21,6 @@ git clone <your-repo> cfg
 | 缩放灵敏度 | 1.0 |
 | 原始输入 | ON |
 
-### 准星（3 预设循环切换）
-
-| 预设 | 颜色 | 大小 | 间距 | 粗细 |
-|---|---|---|---|---|
-| RED (默认) | 红 255/0/0 | 1.6 | -2.4 | 0.1 |
-| SMALL | 红 255/0/0 | 0.8 | -4.0 | 0.3 |
-| LARGE | 绿 | 3.2 | -1.7 | 0.7 |
-
-切换键：`bind F8 toggle_crosshair`（默认未绑定，需自行设置）
-
 ### 视角模型
 
 ```
@@ -75,15 +65,15 @@ viewmodel_presetpos 0
 |---|---|
 | 主音量 | 0.50 |
 | 主菜单 | 0.20 |
-| 回合开始 | 0.10 |
-| 开始行动 | 0.10 |
-| 回合结束 | 0.20 |
+| 回合开始 | 0 |
+| 开始行动 | 0 |
+| 回合结束 | 0 |
 | MVP | 0.40 |
 | 十秒警告 | 0.10 |
 | 死亡视角 | 0.05 |
 | 地图目标 | 0 |
 
-双方存活时 MVP 音乐：关闭
+双方存活时 MVP 音乐：开启
 
 ### 网络
 
@@ -128,13 +118,9 @@ viewmodel_presetpos 0
 cfg/
 ├── autoexec.cfg          # 主入口
 └── yoshino/
-    ├── aliases.cfg       # 别名（切刀/退款/准星切换）
+    ├── aliases.cfg       # 别名（切刀/退款）
     ├── binds.cfg         # 按键绑定 (55键)
     ├── mouse.cfg         # 灵敏度/原始输入
-    ├── crosshair.cfg     # 准星系统入口
-    ├── crosshair_red.cfg # 准星1：红色经典
-    ├── crosshair_small.cfg # 准星2：小型红色
-    ├── crosshair_large.cfg # 准星3：大型绿色
     ├── viewmodel.cfg     # 视角模型
     ├── hud.cfg           # HUD/遥测
     ├── radar.cfg         # 雷达
@@ -148,10 +134,9 @@ cfg/
 
 | 模块 | 职责 |
 |---|---|
-| aliases.cfg | 全部 alias 定义（准星切换链、切刀、退款） |
+| aliases.cfg | 全部 alias 定义（切刀、退款） |
 | binds.cfg | 移动/战斗/投掷/通讯/购买 全部绑定 |
 | mouse.cfg | 灵敏度、缩放比、原始输入 |
-| crosshair*.cfg | 三个准星预设，由 toggle_crosshair 循环 |
 | viewmodel.cfg | 手臂位置/视角/FOV |
 | hud.cfg | HUD颜色、遥测（FPS/延迟/网络显示） |
 | radar.cfg | 雷达缩放/行为/外观 |
@@ -161,7 +146,6 @@ cfg/
 
 ## 自定义
 
-- **准星切换键**：在 `binds.cfg` 添加 `bind "F8" "toggle_crosshair"`
 - **社交设置**：取消 `.gitignore` 中 `social.cfg`，在 autoexec 添加 `exec yoshino/social.cfg`
 - **修改任意模块后**：`exec autoexec` 热重载
 
